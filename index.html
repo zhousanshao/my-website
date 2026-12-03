@@ -198,7 +198,7 @@
                     数据筛选:
                 </span>
                 <select class="month-select" id="monthSelector" onchange="onMonthChange(this.value)">
-                    <option value="all">选择月份 (1-11月)</option>
+                    <option value="all">选择月份 (1-12月)</option>
                     <option value="1">1月</option>
                     <option value="2">2月</option>
                     <option value="3">3月</option>
@@ -210,6 +210,7 @@
                     <option value="9">9月</option>
                     <option value="10">10月</option>
                     <option value="11">11月</option>
+                    <option value="12">12月</option>
                 </select>
             </div>
             <div class="title">玉汝成经营管理数据智能看板</div>
@@ -336,19 +337,20 @@
                 '9': { total: 19606425, domestic: 1021087, domesticTarget: 1550000, overseas: 16234104, overseasTarget: 19595000 },
                 '10': { total: 12693297, domestic: 890616, domesticTarget: 1600000, overseas: 9542739, overseasTarget: 20650000 },
                 '11': { total: 18934186, domestic: 1105559, domesticTarget: 1700000, overseas: 16814732, overseasTarget: 20370000 },
+                '12': { total: 1005645, domestic:79275, domesticTarget: 1770000, overseas: 778030, overseasTarget: 18715000 }
             },
-            today: { overseas: 0,domestic:0},
+            today: { overseas: 54,domestic:4},
             weekly: {
-                days: ['周一','周二','周三','周四','周五','周六','周日'],
-                domestic: [7,3.8,1.5,7,4,2,0],
-                overseas: [153,119,70,79,437,190,0],
+                days: ['周二','周三'],
+                domestic: [3,4],
+                overseas: [22,54],
             },
             materials: [
-                { value: 892, name: '氧化锆', itemStyle: { color: '#3b82f6' } },
-                { value: 72,  name: '雕铣机', itemStyle: { color: '#60a5fa' } },
+                { value: 58, name: '氧化锆', itemStyle: { color: '#3b82f6' } },
+                { value: 7,  name: '雕铣机', itemStyle: { color: '#60a5fa' } },
                 { value: 9,  name: '玻璃陶瓷', itemStyle: { color: '#34d399' } },
-                { value: 100,  name: '耗材', itemStyle: { color: '#fbbf24' } },
-                { value: 125,  name: '影像设备', itemStyle: { color: '#f472b6' } }
+                { value: 10,  name: '耗材', itemStyle: { color: '#fbbf24' } },
+                { value: 12,  name: '影像设备', itemStyle: { color: '#f472b6' } }
             ],
             stockGroup: [
                 {
@@ -387,7 +389,7 @@
                     models: [
                         {name:"6X", qty:1},
                         {name:"9Pro", qty:1},
-                        {name:"5X", qty:25, remark:"(订单6台 可用19台)"},
+                        {name:"5X", qty:31, remark:"(订单6台 可用25台)"},
                         {name:"6S", qty:3, remark:"(订单3台 可用0台)"},
                         {name:"8Pro", qty:30, remark:"(订单7台 可用23台)"}
                     ]
@@ -407,7 +409,7 @@
         const monthKeys = Object.keys(CONFIG_DATA.months).sort((a, b) => Number(a) - Number(b));
         const trendAmountData = [];
         // ========= 替换为你给的同比增长率 =========
-        const trendYoYData = [38, -5, 27, 59, -9, 45, -12, -4, -18,-5];
+        const trendYoYData = [38, -5, 27, 59, -9, 45, -12, -4, -18,-5,36];
         monthKeys.forEach((m) => {
             const currentTotal = CONFIG_DATA.months[m].total;
             trendAmountData.push(Number((currentTotal / 10000).toFixed(1)));
