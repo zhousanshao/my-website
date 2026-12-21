@@ -37,7 +37,7 @@
             border-radius: 12px;
             width: 400px;
             text-align: center;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0.05);
         }
         .login-title {
             font-size: 20px;
@@ -168,7 +168,8 @@
         .progress-bar { height: 100%; border-radius: 4px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .domestic-bar { background: linear-gradient(90deg, #3b82f6, #0284c7); }
         .overseas-bar { background: linear-gradient(90deg, #10b981, #059669); }
-        .mid-row, .bot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; min-height: 0; }
+        .mid-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; min-height: 0; }
+        .bot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; min-height: 0; }
         .chart-title { font-size: 15px; font-weight: 700; color: #0f172a; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; margin-bottom: 10px; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
         .chart-title::before { content: ''; display: inline-block; width: 4px; height: 14px; background: #2563eb; margin-right: 8px; vertical-align: middle; border-radius: 2px; }
         .chart-title .title-text { flex: 1; }
@@ -281,6 +282,10 @@
                     <div class="chart-title"><div class="title-text">本周出库趋势</div><span class="sub-en">TREND</span></div>
                     <div id="weekChart" class="chart-inner"></div>
                 </div>
+                <div class="card">
+                    <div class="chart-title"><div class="title-text">海外大区销售金额</div><span class="sub-en">REGION</span></div>
+                    <div id="regionChart" class="chart-inner"></div>
+                </div>
             </div>
             <div class="bot-row">
                 <div class="card">
@@ -326,24 +331,24 @@
         };
         const CONFIG_DATA = {
             months: {
-                '1': { total: 16041547, domestic: 1198645, domesticTarget: 1240000, overseas: 13802217, overseasTarget: 13560000 },
-                '2': { total: 11758106, domestic: 933642,  domesticTarget: 820000,  overseas: 9354472,  overseasTarget: 12750000 },
-                '3': { total: 23686004, domestic: 1061451, domesticTarget: 1150000, overseas: 21800595, overseasTarget: 16860000 },
-                '4': { total: 30049287, domestic: 1277545, domesticTarget: 1290000, overseas: 26785633, overseasTarget: 18000000 },
-                '5': { total: 14715009, domestic: 1248567, domesticTarget: 1489000, overseas: 10438323, overseasTarget: 17570000 },
-                '6': { total: 24365397, domestic: 1383695, domesticTarget: 1450000, overseas: 19066128, overseasTarget: 17980000 },
-                '7': { total: 10385220,   domestic: 814727,   domesticTarget: 1450000, overseas: 7907217,   overseasTarget: 18070000 },
-                '8': { total: 15536205, domestic: 800192, domesticTarget: 1500000, overseas: 13333722, overseasTarget: 18540000 },
-                '9': { total: 19606425, domestic: 1021087, domesticTarget: 1550000, overseas: 16234104, overseasTarget: 19595000 },
-                '10': { total: 12693297, domestic: 890616, domesticTarget: 1600000, overseas: 9542739, overseasTarget: 20650000 },
-                '11': { total: 18934186, domestic: 1105559, domesticTarget: 1700000, overseas: 16814732, overseasTarget: 20370000 },
-                '12': { total: 4392491, domestic:486181, domesticTarget: 1770000, overseas: 3458848, overseasTarget: 21000000 }
+                '1': { total: 16041547, domestic: 1198645, domesticTarget: 1240000, overseas: 13802217, overseasTarget: 13560000, regions: [2559642, 4303910, 2196289] },
+                '2': { total: 11758106, domestic: 933642,  domesticTarget: 820000,  overseas: 9354472,  overseasTarget: 12750000, regions: [1355743, 2646214, 902582] },
+                '3': { total: 23686004, domestic: 1061451, domesticTarget: 1150000, overseas: 21800595, overseasTarget: 16860000, regions: [2768421, 7723357, 3080002] },
+                '4': { total: 30049287, domestic: 1277545, domesticTarget: 1290000, overseas: 26785633, overseasTarget: 18000000, regions: [3794779, 9087203, 1535750] },
+                '5': { total: 14715009, domestic: 1248567, domesticTarget: 1489000, overseas: 10438323, overseasTarget: 17570000, regions: [3081192, 3512111, 1086854] },
+                '6': { total: 24365397, domestic: 1383695, domesticTarget: 1450000, overseas: 19066128, overseasTarget: 17980000, regions: [3511451, 8645825, 3604910] },
+                '7': { total: 10385220,   domestic: 814727,   domesticTarget: 1450000, overseas: 7907217,   overseasTarget: 18070000, regions: [2231787, 2716438, 1130214] },
+                '8': { total: 15536205, domestic: 800192, domesticTarget: 1500000, overseas: 13333722, overseasTarget: 18540000, regions: [4352879, 5263181, 2312387] },
+                '9': { total: 19606425, domestic: 1021087, domesticTarget: 1550000, overseas: 16234104, overseasTarget: 19595000, regions: [4179817, 6791967, 3341097] },
+                '10': { total: 12693297, domestic: 890616, domesticTarget: 1600000, overseas: 9542739, overseasTarget: 20650000, regions: [2582717, 3608854, 2067000] },
+                '11': { total: 18934186, domestic: 1105559, domesticTarget: 1700000, overseas: 16814732, overseasTarget: 20370000, regions: [6662444, 7706615, 3694588] },
+                '12': { total: 6070809, domestic:535400, domesticTarget: 1770000, overseas: 4358345, overseasTarget: 21000000, regions: [2188411, 1738503, 492128] }
             },
-            today: { overseas: 24,domestic:2.5},
+            today: { overseas: 26,domestic:5},
             weekly: {
-                days: ['周日','周一','周二','周三','周四'],
-                domestic: [0,0.1,3,1,2.5],
-                overseas: [0,18,2,75,24],
+                days: ['周日','周一','周二','周三','周四','周五','周六'],
+                domestic: [0,0.1,3,1,2.5,0,5],
+                overseas: [0,18,2,75,24,67,26],
             },
             materials: [
                 { value: 190, name: '氧化锆', itemStyle: { color: '#3b82f6' } },
@@ -389,7 +394,7 @@
                     models: [
                         {name:"6X", qty:1},
                         {name:"9Pro", qty:1},
-                        {name:"5X", qty:29, remark:"(订单4台 可用台25)"},
+                        {name:"5X", qty:23, remark:"(订单2台 可用21台)"},
                         {name:"6S", qty:3, remark:"(订单3台 可用0台)"},
                         {name:"8Pro", qty:25, remark:"(订单1台 可用24台)"}
                     ]
@@ -400,20 +405,40 @@
         const weeklyOvSum = CONFIG_DATA.weekly.overseas.reduce((a, b) => a + b, 0);
         const dashboardData = { ...CONFIG_DATA.months };
         let allTotal = 0, allDom = 0, allDomTar = 0, allOv = 0, allOvTar = 0;
+        let allRegionsSum = [0,0,0];
         Object.keys(CONFIG_DATA.months).forEach(m => {
-            allTotal += CONFIG_DATA.months[m].total; allDom += CONFIG_DATA.months[m].domestic;
-            allDomTar += CONFIG_DATA.months[m].domesticTarget; allOv += CONFIG_DATA.months[m].overseas;
-            allOvTar += CONFIG_DATA.months[m].overseasTarget;
+            const mItem = CONFIG_DATA.months[m];
+            allTotal += mItem.total;
+            allDom += mItem.domestic;
+            allDomTar += mItem.domesticTarget;
+            allOv += mItem.overseas;
+            allOvTar += mItem.overseasTarget;
+            if(mItem.regions){
+                allRegionsSum[0] += mItem.regions[0];
+                allRegionsSum[1] += mItem.regions[1];
+                allRegionsSum[2] += mItem.regions[2];
+            }
         });
-        dashboardData['all'] = { total: allTotal, domestic: allDom, domesticTarget: allDomTar, overseas: allOv, overseasTarget: allOvTar };
+        dashboardData['all'] = {
+            total: allTotal,
+            domestic: allDom,
+            domesticTarget: allDomTar,
+            overseas: allOv,
+            overseasTarget: allOvTar,
+            regions: allRegionsSum
+        };
         const monthKeys = Object.keys(CONFIG_DATA.months).sort((a, b) => Number(a) - Number(b));
         const trendAmountData = [];
-        // ========= 替换为你给的同比增长率 =========
         const trendYoYData = [38, -5, 27, 59, -9, 45, -12, -4, -18,-5,36];
         monthKeys.forEach((m) => {
             const currentTotal = CONFIG_DATA.months[m].total;
             trendAmountData.push(Number((currentTotal / 10000).toFixed(1)));
         });
+
+        const regionRatio = [0.63,0.25,0.12];
+        const regionNames = ["亚大非","欧洲","美洲"];
+        let regionChart = null;
+
         function updateTime() {
             const now = new Date();
             document.getElementById('liveTime').innerText = `📅 ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
@@ -432,11 +457,67 @@
             document.getElementById('overseasTargetText').innerText = `目标: ${formatNumber(data.overseasTarget)} 元`;
             document.getElementById('overseasProgressText').innerText = `进度: ${ovProgress}%`;
             document.getElementById('overseasBar').style.width = `${ovProgress}%`;
+
+            if(regionChart){
+                let regionValues;
+                if(data.regions && data.regions.length ===3){
+                    regionValues = data.regions;
+                }else{
+                    regionValues = regionRatio.map(r=>Math.round(data.overseas * r));
+                }
+                const overseasTotal = data.overseas || 1;
+                // 不再sort，严格对应regionNames顺序
+                const seriesData = [
+                    {name:regionNames[0], value:regionValues[0]},
+                    {name:regionNames[1], value:regionValues[1]},
+                    {name:regionNames[2], value:regionValues[2]}
+                ];
+
+                regionChart.setOption({
+                    tooltip:{
+                        trigger:'item',
+                        backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                        borderColor:'#e2e8f0',
+                        textStyle:{fontSize:14},
+                        formatter:params=>{
+                            const wan = (params.value /10000).toFixed(2);
+                            const pct = ((params.value / overseasTotal)*100).toFixed(1);
+                            return `${params.name}<br/>金额：${formatNumber(params.value)} 元（${wan}万元）<br/>占海外总金额：${pct}%`;
+                        }
+                    },
+                    yAxis:{
+                        type:'category',
+                        data: regionNames,
+                        inverse:true,
+                        axisLabel:{fontSize:14, fontWeight:'bold',color:'#000000'}
+                    },
+                    series:[{
+                        type:'bar',
+                        barWidth:'42%',
+                        data:seriesData,
+                        itemStyle:{
+                            color: new echarts.graphic.LinearGradient(1,0,0,0,[
+                                {offset:0,color:'#059669'},{offset:1,color:'#34d399'}
+                            ])
+                        },
+                        label:{
+                            show:true,
+                            position:'right',
+                            formatter:params=>{
+                                const wanVal = (params.value/10000).toFixed(1);
+                                const pctVal = ((params.value / overseasTotal)*100).toFixed(1);
+                                return `${wanVal}万  ${pctVal}%`;
+                            }
+                        }
+                    }]
+                })
+            }
         }
         function initAllCharts() {
             setInterval(updateTime, 1000); updateTime();
             const stockChart = echarts.init(document.getElementById('stockChart'));
             const weekChart = echarts.init(document.getElementById('weekChart'));
+            regionChart = echarts.init(document.getElementById('regionChart'));
             const pieChart = echarts.init(document.getElementById('pieChart'));
             const monthChart = echarts.init(document.getElementById('monthChart'));
             const chartTextStyle = { color: '#64748b', fontSize: 12, fontWeight: 500 };
@@ -504,13 +585,11 @@
                         if (!params || params.length === 0) return '';
                         const axisLabel = params[0].axisValue ?? params[0].name ?? '';
                         let res = `<div style="font-weight:bold; font-size:15px">${axisLabel}</div>`;
-                        // 拿到当前分组的model列表，用来匹配remark
                         const groupData = CONFIG_DATA.stockGroup.find(g => g.groupName === axisLabel);
                         params.forEach(p => {
                             if (p.value != null && Number(p.value) > 0) {
                                 const val = Number(p.value);
                                 let line = `<div style="margin:4px 0; color:${p.color};">${p.seriesName}：${val}</div>`;
-                                // 查找备注
                                 if(groupData){
                                     const modelInfo = groupData.models.find(m => m.name === p.seriesName);
                                     if(modelInfo && modelInfo.remark){
@@ -544,7 +623,6 @@
                 },
                 series: seriesList
             });
-            // 【修复库存条形图轮播】堆积条形图，只高亮Y轴分类，遍历dataIndex
             function stockCarousel(chartIns, totalYCount){
                 let currentIndex = -1;
                 let prevIndex = -1;
@@ -553,20 +631,16 @@
                     currentIndex = (currentIndex + 1) % totalYCount;
                     const opt = chartIns.getOption();
                     const seriesCount = (opt && opt.series) ? opt.series.length : 0;
-                    // downplay previous index for all series
                     if(prevIndex >= 0){
                         for(let s = 0; s < seriesCount; s++){
                             try { chartIns.dispatchAction({ type: 'downplay', seriesIndex: s, dataIndex: prevIndex }); } catch(e){}
                         }
                     }
-                    // highlight current index for all series
                     for(let s = 0; s < seriesCount; s++){
                         try { chartIns.dispatchAction({ type: 'highlight', seriesIndex: s, dataIndex: currentIndex }); } catch(e){}
                     }
-                    // 隐藏已存在的 tooltip，再根据 yAxis 的 name 显示 axis-trigger 的 tooltip
                     try { chartIns.dispatchAction({ type: 'hideTip' }); } catch(e){}
                     try{
-                        // 优先通过查找第一个有值的 series 来触发 showTip
                         let shown = false;
                         if(opt && opt.series){
                             for(let s = 0; s < opt.series.length; s++){
@@ -579,7 +653,6 @@
                             }
                         }
                         if(!shown){
-                            // 作为最后手段，尝试按 yAxis 名称触发 axis tooltip
                             const yAxisData = (opt && opt.yAxis && opt.yAxis[0] && opt.yAxis[0].data) ? opt.yAxis[0].data : null;
                             const axisName = yAxisData && yAxisData[currentIndex] ? yAxisData[currentIndex] : undefined;
                             if(axisName !== undefined){
@@ -590,7 +663,6 @@
                     prevIndex = currentIndex;
                 }, interval);
             }
-            // 通用单系列图表轮播（饼图、折线图等）
             function enableCarousel(instance, count) {
                 let idx = -1;
                 setInterval(() => {
@@ -604,6 +676,8 @@
             enableCarousel(weekChart, CONFIG_DATA.weekly.days.length);
             enableCarousel(pieChart, CONFIG_DATA.materials.length);
             enableCarousel(monthChart, monthKeys.length);
+            enableCarousel(regionChart, regionNames.length);
+
             // 本周出库趋势
             weekChart.setOption({
                 tooltip: lightTooltip,
@@ -616,6 +690,57 @@
                     { name: '海外', type: 'line', smooth: true, symbol: 'circle', symbolSize: 6, tooltip: { valueFormatter: v => v + ' 万元' }, lineStyle: { color: '#10b981', width: 3 }, itemStyle: { color: '#059669' }, areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(16, 185, 129, 0.12)' }, { offset: 1, color: 'rgba(16, 185, 129, 0)' }]) }, data: CONFIG_DATA.weekly.overseas }
                 ]
             });
+
+            // 海外大区图表初始化
+            regionChart.setOption({
+                tooltip:{
+                    trigger:'item',
+                    backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                    borderColor:'#e2e8f0',
+                    textStyle:{fontSize:14},
+                    formatter:params=>{
+                        const wan = (params.value /10000).toFixed(2);
+                        const overseasTotal = dashboardData['all'].overseas ||1;
+                        const pct = ((params.value / overseasTotal)*100).toFixed(1);
+                        return `${params.name}<br/>金额：${formatNumber(params.value)} 元（${wan}万元）<br/>占海外总金额：${pct}%`;
+                    }
+                },
+                grid:{top:'10%',left:'12%',right:'22%',bottom:'8%',containLabel:true},
+                xAxis:{
+                    type:'value',
+                    name:'金额(万元)',
+                    nameTextStyle:chartTextStyle,
+                    axisLabel:{formatter:v=>v/10000, ...chartTextStyle},
+                    splitLine:splitLineStyle
+                },
+                yAxis:{
+                    type:'category',
+                    data:regionNames,
+                    inverse:true,
+                    axisLine:axisLineStyle,
+                    axisLabel:{fontSize:14, fontWeight:'bold',color:'#000000'}
+                },
+                series:[{
+                    type:'bar',
+                    barWidth:'42%',
+                    data:[
+                        {name:regionNames[0], value:0},
+                        {name:regionNames[1], value:0},
+                        {name:regionNames[2], value:0}
+                    ],
+                    itemStyle:{
+                        color: new echarts.graphic.LinearGradient(1,0,0,0,[
+                            {offset:0,color:'#059669'},{offset:1,color:'#34d399'}
+                        ])
+                    },
+                    label:{
+                        show:true,
+                        position:'right',
+                        formatter:""
+                    }
+                }]
+            })
+
             // 物料类别销售金额占比
             pieChart.setOption({
                 tooltip: {
@@ -652,12 +777,14 @@
             window.addEventListener('resize', () => {
                 stockChart.resize();
                 weekChart.resize();
+                regionChart.resize();
                 pieChart.resize();
                 monthChart.resize();
             });
             setTimeout(() => {
                 stockChart.resize();
                 weekChart.resize();
+                regionChart.resize();
                 pieChart.resize();
                 monthChart.resize();
             }, 100);
